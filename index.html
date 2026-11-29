@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d0b">
+<meta name="description" content="GD Minimizer — удобное управление Geometry Dash, горячие клавиши, достижения и дополнительные инструменты для Windows.">
+<title>GD Minimizer — официальный сайт проекта</title>
+<style>
+:root{color-scheme:dark;--bg:#080d0b;--panel:#101a15;--panel2:#14231b;--green:#73f5a1;--green2:#2dcc72;--muted:#9aafa2;--line:#24392d;--white:#f2fff6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#173b28 0,transparent 36%),var(--bg);color:var(--white);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;gap:12px;align-items:center;font-weight:850;letter-spacing:.3px}.logo{width:39px;height:39px;border:2px solid var(--green);border-radius:13px;display:grid;place-items:center;color:var(--green);font-weight:950;box-shadow:0 0 25px #42e98724}.nav{display:flex;gap:26px;color:var(--muted);font-size:14px}.nav a:hover{color:var(--green)}
+.hero{padding:105px 0 84px;display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}h1{font-size:clamp(43px,6vw,72px);line-height:1.02;letter-spacing:-2.8px;margin:20px 0}h1 span{color:var(--green)}.lead{max-width:570px;color:#b1c5b7;font-size:18px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:12px;font-weight:800;font-size:14px;transition:.2s;border:1px solid var(--line)}.btn:hover{transform:translateY(-2px)}.primary{background:var(--green);color:#07130b;border-color:var(--green);box-shadow:0 8px 30px #43e78320}.secondary{background:#ffffff08}.smallnote{color:#789083;font-size:12px;margin-top:15px}
+.preview{background:linear-gradient(145deg,#17291e,#0d1510);border:1px solid #31543c;border-radius:22px;padding:22px;box-shadow:0 25px 80px #0008;transform:rotate(1.2deg)}.windowbar{display:flex;align-items:center;gap:7px;padding-bottom:17px;border-bottom:1px solid #ffffff12}.win-dot{width:8px;height:8px;border-radius:50%;background:#476653}.windowtitle{margin-left:auto;color:#8da796;font-size:11px}.mock{padding:24px 4px 8px}.mock h3{margin:0;font-size:19px}.mock p{margin:5px 0 20px;color:#8fa596;font-size:12px}.mockrow{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;background:#ffffff08;border:1px solid #ffffff0b;border-radius:10px;margin:9px 0;font-size:12px}.key{color:var(--green);font-weight:800;background:#63ed9416;padding:4px 8px;border-radius:6px}.status{color:var(--green);font-size:11px}
+section{padding:62px 0}.sectionhead{margin-bottom:28px}.sectionhead h2{font-size:32px;letter-spacing:-.8px;margin:0 0 8px}.sectionhead p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#132019,#0e1712);border:1px solid var(--line);border-radius:16px;padding:23px}.ico{width:39px;height:39px;border-radius:11px;background:#65ec9417;color:var(--green);display:grid;place-items:center;font-size:19px;margin-bottom:17px}.card h3{margin:0 0 7px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+.release{display:grid;grid-template-columns:1fr 1fr;gap:18px}.releasebox{background:linear-gradient(145deg,#14251a,#0e1712);border:1px solid #31543c;border-radius:18px;padding:25px}.releasebox h3{font-size:24px;margin:7px 0}.tag{display:inline-block;color:var(--green);background:#66ef9418;border:1px solid #66ef9430;padding:4px 9px;border-radius:30px;font-size:11px;font-weight:800}.releasebox p{color:var(--muted);font-size:14px}.releasebox ul{padding-left:18px;color:#c4d5c9;font-size:13px}.releasebox li{margin:6px 0}.history{display:grid;gap:10px}.version{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 18px;background:#ffffff06;border:1px solid #ffffff0c;border-radius:12px}.version b{font-size:14px}.version span{color:var(--muted);font-size:12px}.version a{color:var(--green);font-size:12px;font-weight:700}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq article{padding:19px;border:1px solid var(--line);border-radius:13px;background:#ffffff05}.faq h3{font-size:15px;margin:0 0 6px}.faq p{font-size:13px;color:var(--muted);margin:0}
+footer{border-top:1px solid #ffffff12;padding:30px 0;color:#82978a;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footlinks{display:flex;gap:18px}.footlinks a:hover{color:var(--green)}
+@media(max-width:760px){.nav{gap:12px;font-size:12px}.hero{grid-template-columns:1fr;padding:70px 0 55px;gap:35px}.preview{max-width:520px}.grid{grid-template-columns:1fr 1fr}.release{grid-template-columns:1fr}.faq{grid-template-columns:1fr}h1{letter-spacing:-1.8px}}
+@media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}header{height:65px}.nav a:nth-child(2){display:none}.brand{font-size:14px}.grid{grid-template-columns:1fr}.hero{padding-top:56px}.lead{font-size:16px}.sectionhead h2{font-size:27px}.version{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <a class="brand" href="#"><span class="logo">GD</span><span>GD MINIMIZER</span></a>
+ <nav class="nav"><a href="#features">Возможности</a><a href="#versions">Версии</a><a href="#faq">Помощь</a><a href="https://github.com/DeepseekCreation5225/GD_MINIMIZER" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main>
+ <div class="wrap hero">
+  <div>
+   <div class="eyebrow"><span class="dot"></span> Независимый проект для Windows</div>
+   <h1>Управляй игрой.<br><span>На своих условиях.</span></h1>
+   <p class="lead">GD Minimizer — удобный набор инструментов для Geometry Dash. Горячие клавиши, управление игрой, достижения и персонализация в одном приложении.</p>
+   <div class="actions"><a class="btn primary" id="download" href="https://github.com/DeepseekCreation5225/GD_MINIMIZER/releases/latest">↓ Скачать последнюю версию</a><a class="btn secondary" href="#features">Изучить возможности</a></div>
+   <div class="smallnote" id="release-note">Последний стабильный выпуск: GD Minimizer 1.02 · Windows 10/11</div>
+  </div>
+  <div class="preview" aria-label="Иллюстрация интерфейса GD Minimizer">
+   <div class="windowbar"><i class="win-dot"></i><i class="win-dot"></i><i class="win-dot"></i><span class="windowtitle">GD MINIMIZER · CONTROL PANEL</span></div>
+   <div class="mock"><h3>Управление игрой</h3><p>Быстрые действия и настройки</p>
+    <div class="mockrow"><span>Свернуть Geometry Dash</span><span class="key">Shift + Space</span></div>
+    <div class="mockrow"><span>Запустить через Steam</span><span class="status">● ГОТОВО</span></div>
+    <div class="mockrow"><span>Горячие клавиши</span><span class="status">ВКЛЮЧЕНО</span></div>
+    <div class="mockrow"><span>Достижения</span><span class="key">6 / 6</span></div>
+   </div>
+  </div>
+ </div>
+ <section class="wrap" id="features">
+  <div class="sectionhead"><h2>Всё нужное — рядом</h2><p>Инструменты, которые делают управление Geometry Dash удобнее.</p></div>
+  <div class="grid">
+   <article class="card"><div class="ico">⌨</div><h3>Горячие клавиши</h3><p>Настраивай глобальные сочетания для быстрого управления игрой.</p></article>
+   <article class="card"><div class="ico">◫</div><h3>Управление игрой</h3><p>Сворачивай и закрывай Geometry Dash, а также запускай игру через Steam.</p></article>
+   <article class="card"><div class="ico">★</div><h3>Достижения</h3><p>Открывай достижения и следи за своим прогрессом.</p></article>
+   <article class="card"><div class="ico">♫</div><h3>Звуки и уведомления</h3><p>Получай уведомления о действиях и настраивай звуковые эффекты.</p></article>
+   <article class="card"><div class="ico">▧</div><h3>Текстур-паки</h3><p>Устанавливай ZIP-паки с резервным копированием и восстановлением файлов.</p></article>
+   <article class="card"><div class="ico">✦</div><h3>Персонализация</h3><p>Выбирай оформление, обои и язык интерфейса приложения.</p></article>
+  </div>
+ </section>
+ <section class="wrap" id="versions">
+  <div class="sectionhead"><h2>Версии и обновления</h2><p>Сайт будет обновляться вместе с проектом. Новые релизы появятся здесь автоматически.</p></div>
+  <div class="release">
+   <article class="releasebox"><span class="tag">ПОСЛЕДНИЙ РЕЛИЗ</span><h3>GD Minimizer 1.02</h3><p>Текущая опубликованная стабильная версия. Скачивание ведёт на официальный релиз GitHub.</p><ul><li>Система VA Coins и наград</li><li>Магазин обоев и персонализация</li><li>Русский и английский интерфейс</li><li>Менеджер ZIP-текстур-паков</li></ul><a class="btn primary" href="https://github.com/DeepseekCreation5225/GD_MINIMIZER/releases/tag/gd_minimizer_1.02">Страница релиза ↗</a></article>
+   <article class="releasebox"><span class="tag">В РАЗРАБОТКЕ</span><h3>GD Minimizer 1.02.1</h3><p>Следующее обновление. Информация о выпуске и ссылка на загрузку появятся после публикации сборки.</p><ul><li>Новая иконка аккаунта</li><li>Исправления перевода вкладки аккаунта</li><li>Обновлённый дизайн установщика</li></ul><span class="status">● Следи за обновлениями</span></article>
+  </div>
+  <div style="height:24px"></div>
+  <div class="sectionhead"><h2 style="font-size:22px">История релизов</h2></div>
+  <div class="history" id="history"><div class="version"><b>GD Minimizer 1.02</b><span>Опубликовано · 28 ноября 2026</span><a href="https://github.com/DeepseekCreation5225/GD_MINIMIZER/releases/tag/gd_minimizer_1.02">Открыть релиз ↗</a></div><div class="version"><b>GD Minimizer 1.01</b><span>Предыдущая версия</span><a href="https://github.com/DeepseekCreation5225/GD_MINIMIZER/releases/tag/gd_minimizer_1.01">Открыть релиз ↗</a></div></div>
+ </section>
+ <section class="wrap" id="faq">
+  <div class="sectionhead"><h2>Коротко о проекте</h2><p>Что стоит знать перед установкой.</p></div>
+  <div class="faq">
+   <article><h3>Какая система поддерживается?</h3><p>GD Minimizer предназначен для Windows 10 и Windows 11.</p></article>
+   <article><h3>Нужен ли Python?</h3><p>Для запуска установленной версии приложения Python не требуется.</p></article>
+   <article><h3>Где сообщить об ошибке?</h3><p>Открой раздел Issues в GitHub и опиши проблему, шаги воспроизведения и приложи скриншот, если он поможет.</p></article>
+   <article><h3>Это официальный продукт Geometry Dash?</h3><p>Нет. GD Minimizer — независимый фанатский проект, не связанный с RobTop Games.</p></article>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 GD Minimizer · Создано DeepseekCreation5225</span><div class="footlinks"><a href="https://github.com/DeepseekCreation5225/GD_MINIMIZER">GitHub</a><a href="https://github.com/DeepseekCreation5225/GD_MINIMIZER/issues">Сообщить об ошибке</a></div></div></footer>
+<script>
+(async()=>{
+ const api='https://api.github.com/repos/DeepseekCreation5225/GD_MINIMIZER/releases?per_page=20';
+ try{
+  const response=await fetch(api,{headers:{'Accept':'application/vnd.github+json'}});
+  if(!response.ok) throw new Error('GitHub API unavailable');
+  const releases=await response.json();
+  const stable=releases.filter(r=>!r.draft&&!r.prerelease);
+  const latest=stable[0];
+  if(latest){
+   const asset=(latest.assets||[]).find(a=>a.name.toLowerCase().endsWith('.exe'));
+   if(asset){document.getElementById('download').href=asset.browser_download_url;document.getElementById('download').textContent='↓ Скачать '+(latest.name||latest.tag_name);}
+   document.getElementById('release-note').textContent='Последний стабильный выпуск: '+(latest.name||latest.tag_name)+' · Windows 10/11';
+  }
+  if(releases.length){
+   const history=document.getElementById('history');
+   history.innerHTML='';
+   releases.filter(r=>!r.draft).slice(0,8).forEach(r=>{
+    const row=document.createElement('div');row.className='version';
+    const name=document.createElement('b');name.textContent=r.name||r.tag_name;
+    const date=document.createElement('span');date.textContent=(r.prerelease?'Предварительный выпуск':'Опубликовано')+' · '+new Date(r.published_at||r.created_at).toLocaleDateString('ru-RU');
+    const link=document.createElement('a');link.href=r.html_url;link.textContent='Открыть релиз ↗';link.target='_blank';link.rel='noopener';
+    row.append(name,date,link);history.append(row);
+   });
+  }
+ }catch(e){console.info('Не удалось обновить список релизов автоматически:',e);}
+})();
+</script>
+</body>
+</html>
